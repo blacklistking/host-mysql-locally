@@ -1,0 +1,8 @@
+# Never commit real credentials
+.env
+
+# playit-agent writes its tunnel state here — keep it locally
+# but copy the whole folder when moving to a new machine
+playit/claim_*.json
+playit/*.toml
+playit/agent-*

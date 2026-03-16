@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_appsheet
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d:ro
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    # NOT exposed to host — only reachable via playit tunnel
+    networks:
+      - internal
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:0
+    container_name: playit_agent
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${PLAYIT_SECRET_KEY}
+    volumes:
+      - ./playit:/data
+    networks:
+      - internal
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
+
+networks:
+  internal:
+    driver: bridge

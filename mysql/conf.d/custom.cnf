@@ -1,0 +1,21 @@
+[mysqld]
+# Character set
+character-set-server  = utf8mb4
+collation-server      = utf8mb4_unicode_ci
+
+# Connection limit (keeps resource use low on small VMs)
+max_connections       = 50
+
+# Slow query log — helps diagnose AppSheet query performance
+slow_query_log        = 1
+slow_query_log_file   = /var/lib/mysql/slow.log
+long_query_time       = 2
+
+# Recommended for MySQL 8 clients
+default_authentication_plugin = mysql_native_password
+
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
